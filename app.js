@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
-import { getAuth, GithubAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 import { firebaseConfig } from './config.js';
 import { parse, decode, convert } from './core.js';
@@ -10,7 +10,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 let data = null, result = null;
 
-$('login').onclick = () => signInWithPopup(auth, new GithubAuthProvider())
+$('login').onclick = () => signInWithPopup(auth, new GoogleAuthProvider())
   .catch(e => { $('status').textContent = 'ログインできませんでした：' + e.code; });
 $('logout').onclick = () => signOut(auth).then(() => location.reload());
 
