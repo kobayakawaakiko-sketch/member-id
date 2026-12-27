@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会員ID変換</title>
+<style>
+body{font-family:sans-serif;max-width:640px;margin:24px auto;padding:0 16px;line-height:1.7;color:#222}
+button{font-size:1rem;padding:8px 16px;cursor:pointer}
+fieldset{margin:16px 0;border:1px solid #ccc;border-radius:6px}
+#cols label{display:block}
+#message{white-space:pre-wrap;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>会員ID変換</h1>
+<p>受注データはこのブラウザ内で処理され、サーバーには送信されません。</p>
+<p id="status">読み込み中...</p>
+<button id="login" hidden>GitHubで登録・ログイン</button>
+<button id="logout" hidden>ログアウト</button>
+
+<main id="tool" hidden>
+  <fieldset><legend>1. 受注データ（CSV）</legend><input type="file" id="csv" accept=".csv"></fieldset>
+  <fieldset><legend>2. 前回の対応表</legend>
+    <input type="file" id="map" accept=".csv">
+    <label><input type="checkbox" id="first"> 初めて使う（対応表はまだない）</label>
+  </fieldset>
+  <fieldset><legend>3. メールアドレスの列</legend><select id="mail"></select></fieldset>
+  <fieldset><legend>4. 出力に残す列</legend><div id="cols"></div></fieldset>
+  <button id="run" disabled>変換する</button>
+  <p id="message"></p>
+  <p><button id="saveMap" hidden>① 対応表を保存（次回必要・AIに渡さない）</button></p>
+  <p><button id="saveOut" hidden>② 変換後のデータを保存</button></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

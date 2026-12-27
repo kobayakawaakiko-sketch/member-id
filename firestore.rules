@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 本人は自分が承認されているかだけ確認できる。書き込みは管理画面からのみ。
+    match /approved/{uid} {
+      allow get: if request.auth != null
+                 && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+  }
+}
